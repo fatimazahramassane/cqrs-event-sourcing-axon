@@ -1,0 +1,3 @@
+package com.fatimazahramassane.bank.entities;
+import jakarta.persistence.*; import java.math.BigDecimal; import java.time.Instant;
+@Entity public class AccountOperation { @Id public String id; public String accountId; public String type; public BigDecimal amount; public Instant timestamp; public AccountOperation(){} public AccountOperation(String id,String accountId,String type,BigDecimal amount,Instant timestamp){this.id=id;this.accountId=accountId;this.type=type;this.amount=amount;this.timestamp=timestamp;} }

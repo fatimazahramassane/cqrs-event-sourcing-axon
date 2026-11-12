@@ -1,0 +1,2 @@
+package com.fatimazahramassane.bank.repositories;
+import com.fatimazahramassane.bank.entities.Account; import org.springframework.data.jpa.repository.JpaRepository; public interface AccountRepository extends JpaRepository<Account,String> {}

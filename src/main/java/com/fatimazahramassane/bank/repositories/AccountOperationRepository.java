@@ -1,0 +1,2 @@
+package com.fatimazahramassane.bank.repositories;
+import com.fatimazahramassane.bank.entities.AccountOperation; import org.springframework.data.jpa.repository.JpaRepository; public interface AccountOperationRepository extends JpaRepository<AccountOperation,String> { java.util.List<AccountOperation> findByAccountIdOrderByTimestampAsc(String accountId);}
