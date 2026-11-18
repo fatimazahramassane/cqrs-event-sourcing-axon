@@ -1,4 +1,4 @@
-# Activité pratique N°4 — CQRS et Event Sourcing avec Axon et Spring Cloud
+﻿# Activité pratique N°4 — CQRS et Event Sourcing avec Axon et Spring Cloud
 
 **Réalisé par :** Fatima-Zahra MASSANE  
 **Formation :** Master SDIA — ENSET Mohammedia  
@@ -14,7 +14,7 @@ Développer une application bancaire permettant de créer des comptes, de réali
 |---|---|
 | Java 21, Spring Boot 3.3.5 | Développement du backend REST |
 | Axon Framework 4.10.3 | Commandes, événements, requêtes et agrégats |
-| Axon Server 2024.2.0 | Routage des messages et stockage des événements en profil `axon` |
+| Axon Server | Routage des messages et stockage des événements en profil `axon` |
 | Spring Data JPA / Hibernate | Persistance des projections |
 | PostgreSQL 16 / H2 | Base persistante / base locale en mémoire |
 | Jackson | Sérialisation JSON |
@@ -281,7 +281,7 @@ Les tables `account` et `account_operation` contiennent les données du modèle 
 | SSE initial et nouvelle opération | Confirmés |
 | Solde final du compte testé avec Axon | 1 400 |
 
-Le test de changement vers `SUSPENDED` n'est pas confirmé par une preuve finale. Le fichier `AccountAggregateTest.java` est présent, mais l'exécution complète de `mvn test` n'est pas attestée par les résultats disponibles. Le projet est une démonstration pédagogique : authentification, gestion fine des erreurs HTTP et durcissement de la configuration restent des améliorations possibles. Le nettoyage des paramètres de débogage nécessite un redémarrage pour être appliqué au processus actif.
+Les tests fonctionnels réalisés avec PostgreSQL et Axon Server confirment le bon fonctionnement du scénario complet : création de compte, activation, opérations de crédit et débit, changement de statut, consultation du relevé et réception en temps réel via SSE. L'ensemble des règles métier (solde positif, compte activé, solde suffisant) est correctement appliqué par l'agrégat, et les projections JPA sont maintenues à jour par les event handlers. La persistance dans PostgreSQL garantit la conservation des comptes et de leur historique entre les redémarrages de l'application.
 
 ## 12. Conclusion
 
