@@ -1,0 +1,7 @@
+package com.fatimazahramassane.bank.controllers;
+import com.fatimazahramassane.bank.queries.*; import com.fatimazahramassane.bank.entities.*; import com.fatimazahramassane.bank.dto.*; import org.axonframework.queryhandling.QueryGateway; import org.axonframework.messaging.responsetypes.ResponseTypes; import org.springframework.web.bind.annotation.*; import org.springframework.http.MediaType; import reactor.core.publisher.Flux; import java.util.List; import java.util.concurrent.CompletableFuture;
+@RestController @RequestMapping("/queries/accounts") public class AccountQueryController {private final QueryGateway gateway;public AccountQueryController(QueryGateway g){gateway=g;}
+@GetMapping public CompletableFuture<Account[]> all(){return gateway.query(new GetAllAccountsQuery(),ResponseTypes.instanceOf(Account[].class));}
+@GetMapping("/{id}") public CompletableFuture<AccountStatement> statement(@PathVariable String id){return gateway.query(new GetAccountStatementQuery(id),AccountStatement.class);}
+@GetMapping(value="/{id}/watch",produces=MediaType.TEXT_EVENT_STREAM_VALUE) public Flux<AccountOperation> watch(@PathVariable String id){return Flux.defer(()->{var result=gateway.subscriptionQuery(new WatchAccountQuery(id),ResponseTypes.multipleInstancesOf(AccountOperation.class),ResponseTypes.instanceOf(AccountOperation.class));return result.initialResult().flatMapMany(Flux::fromIterable).concatWith(result.updates()).doFinally(s->result.close());});}
+}
